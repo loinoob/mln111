@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Triết Học - Đầy Đủ 61 Câu (Chương 1 & 2)</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f4f9; padding: 20px; line-height: 1.5; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #b71c1c; border-bottom: 3px solid #b71c1c; padding-bottom: 10px; }
+        .quiz-item { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px dashed #ccc; }
+        .question { font-weight: bold; font-size: 1.15em; color: #0d47a1; margin-bottom: 15px; }
+        .options { list-style: none; padding: 0; }
+        .options li { margin: 12px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: background 0.3s; }
+        .options li:hover { background-color: #e3f2fd; }
+        .correct { background-color: #43a047 !important; color: white; border-color: #2e7d32 !important; font-weight: bold; }
+        .wrong { background-color: #e53935 !important; color: white; border-color: #c62828 !important; }
+        .stat-box { position: sticky; top: 0; background: #fff; padding: 10px; border: 2px solid #b71c1c; border-radius: 5px; margin-bottom: 20px; text-align: center; z-index: 100; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="stat-box">Dữ liệu lọc từ mln.pdf: <b>61 Câu hỏi (Chương 1 & 2)</b></div>
+    <h1>ÔN TẬP TRIẾT HỌC MÁC - LÊNIN</h1>
+    <div id="quiz-container"></div>
+</div>
+
+<script>
+    const questions = [
+        { id: 2, q: "Câu nào diễn đạt chưa chuẩn xác về Chủ nghĩa Mác?", options: ["A. Là học thuyết do C. Mác sáng lập", "B. Là học thuyết về sự nghiệp giải phóng giai cấp vô sản và nhân dân lao động", "C. Là thế giới quan và phương pháp luận chung của mọi nhận thức và thực tiễn", "D. Là học thuyết xây dựng trên cơ sở kế thừa tinh hoa nhân loại"], correct: 2 },
+        { id: 7, q: "Sự vật có cùng nguyên nhân, điều kiện giống nhau tạo nên kết quả như nhau thể hiện tính chất:", options: ["A. Tính khách quan", "B. Tính phổ biến", "C. Tính tất yếu", "D. Tính biện chứng"], correct: 2 },
+        { id: 8, q: "Cơ sở lý luận của nguyên lý nào yêu cầu nhìn nhận sự vật trong trạng thái vận động và phát triển?", options: ["A. Nguyên lý về mối liên hệ phổ biến", "B. Nguyên lý về sự phát triển", "C. Nguyên lý về tính thống nhất vật chất"], correct: 1 },
+        { id: 9, q: "Các nhà triết học duy tâm được chia thành mấy trường phái?", options: ["A. 2", "B. 3", "C. 4", "D. 5"], correct: 0 },
+        { id: 10, q: "Cơ sở, động lực, mục đích của nhận thức là:", options: ["A. Lý luận", "B. Thực tiễn", "C. Triết học"], correct: 1 },
+        { id: 11, q: "Triết học duy vật biện chứng cho rằng:", options: ["A. Vật chất quyết định ý thức, ý thức tác động trở lại vật chất", "B. Ý thức quyết định vật chất", "C. Vật chất quyết định ý thức", "D. Cả hai có vai trò quyết định"], correct: 0 },
+        { id: 12, q: "Nguồn gốc xã hội dẫn đến sự ra đời của Triết học là?", options: ["A. Phát triển lực lượng sản xuất", "B. Các tộc người tan rã", "C. Lao động trí óc đã tách khỏi lao động chân tay", "D. Sản xuất phát triển"], correct: 2 },
+        { id: 16, q: "Theo triết học Mác-xít thì siêu hình và biện chứng là hai phương pháp:", options: ["A. Đối lập nhau", "B. Tương tác lẫn nhau", "C. Bổ sung cho nhau", "D. Có mối liên hệ"], correct: 0 },
+        { id: 18, q: "Trong nhận thức và thực tiễn, chúng ta cần:", options: ["A. Phủ nhận ngẫu nhiên", "B. Căn cứ vào ngẫu nhiên", "C. Căn cứ vào cả hai", "D. Cơ bản căn cứ tất nhiên, tính tới ngẫu nhiên"], correct: 3 },
+        { id: 19, q: "Lý luận và kinh nghiệm có mối quan hệ:", options: ["A. Lý luận hình thành từ kinh nghiệm trên cơ sở kinh nghiệm", "B. Kinh nghiệm tự phát ra đời lý luận", "C. Mọi lý luận xuất phát từ kinh nghiệm", "D. Lý luận đi trước kinh nghiệm"], correct: 0 },
+        { id: 20, q: "Quá trình quang hợp và hô hấp của cây sầu riêng thuộc quy luật:", options: ["A. Lượng - chất", "B. Thống nhất và đấu tranh giữa các mặt đối lập", "C. Phủ định của phủ định", "D. Phát triển"], correct: 1 },
+        { id: 21, q: "Công lao của C.Mác và Ph.Ăng-ghen với nhận thức là gì?", options: ["A. Phát hiện thế giới khách quan", "B. Đưa phương pháp luận vào nhận thức", "C. Đưa thực tiễn vào triết học", "D. Đấu tranh chống tư sản"], correct: 1 },
+        { id: 23, q: "Điểm xuất phát của ....... là: Sự khẳng định sự vật tự nhiên bao gồm mâu thuẫn vốn có.", options: ["A. Phép siêu hình", "B. Phép biện chứng", "C. Phép biện chứng duy tâm", "D. Chủ nghĩa duy vật"], correct: 1 },
+        { id: 24, q: "Phát minh vĩ đại nào của C.Mác đem lại cách mạng trong triết học xã hội?", options: ["A. Chủ nghĩa duy vật lịch sử", "B. Duy tâm khách quan", "C. Duy tâm chủ quan", "D. Duy vật chất phác"], correct: 0 },
+        { id: 25, q: "Cái bàn, cái ghế có phải vật chất không?", options: ["A. Có (dạng vật chất trong không gian)", "B. Không", "C. Có (tồn tại cụ thể, cảm tính, khách quan)", "D. Không (chỉ là vật thể)"], correct: 2 },
+        { id: 28, q: "Cái ... là cái toàn bộ, phong phú hơn cái ...", options: ["A. Chung/Riêng", "B. Riêng/Chung", "C. Chung/Đơn nhất", "D. Đơn nhất/Riêng"], correct: 1 },
+        { id: 32, q: "Chủ nghĩa Mác - Lênin sẽ phát triển thế nào?", options: ["A. Đã đầy đủ hoàn toàn", "B. Đã giải quyết triệt để", "C. Thay thế mọi khoa học", "D. Không ngừng phát triển trên cơ sở tổng kết thành tựu mới"], correct: 3 },
+        { id: 34, q: "Sai lầm trì trệ bảo thủ là do không tôn trọng quy luật:", options: ["A. Mâu thuẫn", "B. Lượng chất", "C. Tự nhiên", "D. Xã hội"], correct: 1 },
+        { id: 35, q: "Định nghĩa đúng triết học Mác - Lênin:", options: ["A. Hệ thống quan điểm duy vật biện chứng về tự nhiên, xã hội và tư duy", "B. Cầu nối khoa học", "C. Chính trị", "D. Tôn giáo"], correct: 0 },
+        { id: 41, q: "Khẳng định đúng về thế giới vật chất:", options: ["A. Chỉ có một thế giới duy nhất là vật chất", "B. Chỉ có thế giới tinh thần", "C. Có nhiều thế giới vật chất", "D. Nhiều thế giới tinh thần"], correct: 0 },
+        { id: 43, q: "Triết học nghiên cứu thế giới như:", options: ["A. Vật chất cụ thể", "B. Đối tượng nhất định", "C. Chính thể thống nhất", "D. Thế giới tâm linh"], correct: 2 },
+        { id: 45, q: "Thế giới vật chất có tính chất gì?", options: ["A. Đa dạng", "B. Thống nhất", "C. Tổng hợp", "D. Đặc thù"], correct: 1 },
+        { id: 48, q: "Phép biện chứng có đặc trưng cơ bản:", options: ["A. Khách quan và mâu thuẫn", "B. Mâu thuẫn và kế thừa", "C. Tất cả sai", "D. Tính khách quan và tính kế thừa"], correct: 3 },
+        { id: 50, q: "Theo triết học Mác, vật chất tồn tại:", options: ["A. Chủ quan", "B. Phụ thuộc con người", "C. Khách quan", "D. Do ý muốn thần linh"], correct: 2 },
+        { id: 52, q: "Theo duy vật biện chứng, luận điểm nào đúng?", options: ["A. Có tất nhiên thuần túy", "B. Có ngẫu nhiên thuần túy", "C. Không có cái tất nhiên và ngẫu nhiên thuần túy tồn tại bên ngoài nhau", "D. Cùng tồn tại song song trong tư duy"], correct: 2 },
+        { id: 54, q: "Một trong ba hình thức cơ bản của chủ nghĩa duy vật:", options: ["A. Duy vật chất phác thời cổ đại", "B. Duy vật trung đại", "C. Duy vật Mác cận đại", "D. Sô-phanh hiện đại"], correct: 0 },
+        { id: 55, q: "Sự vật không trực tiếp tác động giác quan là hình thức nhận thức:", options: ["A. Cảm giác", "B. Tri giác", "C. Biểu tượng", "D. Khái niệm"], correct: 3 },
+        { id: 60, q: "Quy luật nào là quy luật về khuynh hướng vận động phát triển phổ biến?", options: ["A. Vận động", "B. Lượng - chất", "C. Mâu thuẫn", "D. Phủ định của phủ định"], correct: 3 },
+        { id: 61, q: "Bộ phận lý luận nào làm sáng tỏ bản chất và quy luật chung nhất của mọi vận động?", options: ["A. Triết học Mác-Lênin", "B. Kinh tế chính trị", "C. CNXH khoa học", "D. Không có"], correct: 0 },
+        { id: 68, q: "Hình thức nhận thức cần sự tác động trực tiếp giác quan:", options: ["A. Tri giác", "B. Khái niệm", "C. Suy luận", "D. Phán đoán"], correct: 0 },
+        { id: 69, q: "Điều kiện cần và đủ để sinh ra ý thức:", options: ["A. Nghiên cứu khoa học", "B. Lao động, ngôn ngữ", "C. Bộ óc người", "D. Cả B và C"], correct: 3 },
+        { id: 71, q: "Chân lý là:", options: ["A. Ý kiến người kinh nghiệm", "B. Sự phù hợp tri thức với thực tại, được thực tiễn kiểm nghiệm", "C. Quan điểm đa số", "D. Thứ đúng trong khoa học"], correct: 1 },
+        { id: 72, q: "'Góp gió thành bão' liên quan quy luật:", options: ["A. Lượng - chất", "B. Mâu thuẫn", "C. Phủ định của phủ định", "D. Không có"], correct: 0 },
+        { id: 81, q: "Thời gian phát hiện tia Rơnghen:", options: ["A. 1895", "B. 1896", "C. 1897", "D. 1898"], correct: 0 },
+        { id: 82, q: "Trong nhận thức cần căn cứ vào:", options: ["A. Ngẫu nhiên", "B. Tất nhiên (chủ yếu)", "C. Cả hai", "D. Cơ bản căn cứ tất nhiên, tính tới ngẫu nhiên"], correct: 3 },
+        { id: 91, q: "Đứng im là trạng thái vận động đặc biệt của:", options: ["A. Tuyệt đối", "B. Cân bằng", "C. Tại chỗ", "D. Tĩnh tại"], correct: 1 },
+        { id: 94, q: "Nguyên tắc thống nhất lý luận và thực tiễn rút ra từ:", options: ["A. Quan hệ vật chất và ý thức", "B. Lý luận nhận thức", "C. Khả năng hiện thực", "D. Phán đoán"], correct: 0 },
+        { id: 96, q: "Ý thức là hình ảnh chủ quan của:", options: ["A. Hiện thực khách quan", "B. Thế giới khách quan", "C. Thế giới chủ quan", "D. Thế giới vật chất"], correct: 1 },
+        { id: 102, q: "Lơxíp và Đêmôcrít cùng cho rằng vật chất là:", options: ["A. Nước", "B. Lửa", "C. Không khí", "D. Nguyên tử"], correct: 3 },
+        { id: 107, q: "Xác định mệnh đề SAI:", options: ["A. Vật thể là dạng của vật chất", "B. Vật chất tồn tại thông qua vật thể", "C. Vật chất là một dạng của vật thể", "D. Vật thể không đồng nghĩa vật chất"], correct: 2 },
+        { id: 109, q: "Cái gì chưa nhận thức được nguyên nhân thì:", options: ["A. Là ngẫu nhiên", "B. Chỉ tất yếu mới có nguyên nhân", "C. Không phải cái gì chưa biết nguyên nhân là ngẫu nhiên", "D. Ngẫu nhiên không nguyên nhân"], correct: 2 },
+        { id: 110, q: "Mặt thứ hai vấn đề cơ bản triết học trả lời về:", options: ["A. Tự nhiên", "B. Bản thân", "C. Chinh phục", "D. Khả năng nhận thức thế giới"], correct: 3 },
+        { id: 113, q: "Vấn đề tìm hiểu tư duy đạt chân lý không phải lý luận mà là vấn đề:", options: ["A. Thực tế", "B. Hiện thực", "C. Thực tiễn", "D. Khoa học"], correct: 2 },
+        { id: 120, q: "Nhận thức cảm tính thực hiện dưới hình thức:", options: ["A. Tri giác, phán đoán", "B. Cảm giác, tri giác, khái niệm", "C. Cảm giác, tri giác, biểu tượng", "D. Khái niệm, phán đoán"], correct: 2 },
+        { id: 122, q: "Triết học Mác-Lênin kế thừa trực tiếp từ:", options: ["A. Hêghen và Phoiobắc", "B. Duy vật Phơbách và biện chứng Hêghen", "C. Cả hai đều sai", "D. Duy tâm Aristốt"], correct: 1 },
+        { id: 125, q: "Thông qua vận động mà các dạng vật chất:", options: ["A. Tạo ý thức", "B. Không tồn tại", "C. Mất đi", "D. Biểu hiện"], correct: 3 },
+        { id: 128, q: "Sinh viên soạn seminar mỗi ngày 15 phút là theo quy luật:", options: ["A. Mâu thuẫn", "B. Lượng - chất", "C. Phủ định", "D. Liên hệ"], correct: 1 },
+        { id: 131, q: "Mặt thứ nhất vấn đề cơ bản trả lời quan hệ giữa:", options: ["A. Thực tế", "B. Xã hội", "C. Ý thức và vật chất", "D. Bộ não"], correct: 2 },
+        { id: 140, q: "Phương pháp siêu hình xem xét sự vật trong trạng thái:", options: ["A. Liên hệ", "B. Cô lập, tách rời, không vận động", "C. Phát triển", "D. Tác động"], correct: 1 },
+        { id: 142, q: "Giải quyết mặt thứ nhất chia làm 2 trường phái:", options: ["A. Duy vật và duy tâm", "B. Duy vật và siêu hình", "C. Biện chứng", "D. Máy móc"], correct: 0 },
+        { id: 145, q: "Nhận thức lý tính thực hiện dưới hình thức:", options: ["A. Cảm giác", "B. Khái niệm, phán đoán, suy lý", "C. Biểu tượng", "D. Tri giác"], correct: 1 },
+        { id: 148, q: "Cái gì dùng để chỉ thực tại khách quan đem lại cho con người qua cảm giác?", options: ["A. Vật chất", "B. Ý thức", "C. Năng lực", "D. Thế giới"], correct: 0 },
+        { id: 151, q: "Vật chất không lệ thuộc vào:", options: ["A. Cảm giác", "B. Nhận thức", "C. Ý thức", "D. Tất cả"], correct: 0 },
+        { id: 154, q: "Tiêu chuẩn của chân lý là:", options: ["A. Tri thức cũ", "B. Đa số", "C. Thực tiễn", "D. Vĩ nhân"], correct: 2 },
+        { id: 160, q: "Chất và lượng có quan hệ:", options: ["A. Không quan hệ", "B. Chỉ chất tới lượng", "C. Chỉ lượng tới chất", "D. Biện chứng"], correct: 3 },
+        { id: 161, q: "Khoảng giới hạn lượng chưa đổi chất gọi là:", options: ["A. Độ", "B. Giới hạn", "C. Điểm nút", "D. Tích"], correct: 0 },
+        { id: 162, q: "Sinh ra, già đi thuộc vận động:", options: ["A. Cơ học", "B. Sinh học", "C. Vật lý", "D. Hóa học"], correct: 1 },
+        { id: 187, q: "Triết học có mấy vấn đề và mấy mặt?", options: ["A. 1 mặt 2 vấn đề", "B. 1 vấn đề 1 mặt", "C. 1 vấn đề 2 mặt", "D. 2 mặt 2 vấn đề"], correct: 2 },
+        { id: 191, q: "Thuyết có thể biết gọi là:", options: ["A. Nhận biết", "B. Khả tri", "C. Khả tri luận", "D. Nhận biết luận"], correct: 1 },
+        { id: 196, q: "Hình thức vận động thấp nhất là:", options: ["A. Cơ học", "B. Vật lý", "C. Hóa học", "D. Xã hội"], correct: 0 },
+        { id: 201, q: "Chân lý bao gồm các tính chất:", options: ["A. Đa dạng", "B. Khách quan", "C. Tương đối", "D. Tất cả"], correct: 3 }
+    ];
+
+    const container = document.getElementById('quiz-container');
+
+    questions.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-item';
+        div.innerHTML = `<div class="question">Câu ${item.id}: ${item.q}</div>`;
+        
+        const ul = document.createElement('ul');
+        ul.className = 'options';
+        
+        item.options.forEach((opt, idx) => {
+            const li = document.createElement('li');
+            li.innerText = opt;
+            li.onclick = () => {
+                const siblings = ul.querySelectorAll('li');
+                siblings.forEach(s => s.style.pointerEvents = 'none');
+                if(idx === item.correct) {
+                    li.classList.add('correct');
+                } else {
+                    li.classList.add('wrong');
+                    siblings[item.correct].classList.add('correct');
+                }
+            };
+            ul.appendChild(li);
+        });
+        div.appendChild(ul);
+        container.appendChild(div);
+    });
+</script>
+
+</body>
+</html>
